@@ -1,0 +1,11 @@
+{
+  "epoch": 149,
+  "test_mse": 0.1687699854373932,
+  "test_iou": 0.10235420614480972,
+  "test_overlap": 0.028244512155652046,
+  "selection_score": 0.10150687078014016,
+  "baseline_mean_box_iou": 0.059301652014255524,
+  "n_train": 3816,
+  "n_test": 476,
+  "train_seconds": 182.4
+}

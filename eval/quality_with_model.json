@@ -1,0 +1,153 @@
+{
+  "summary": {
+    "cases": 12,
+    "plans": 36,
+    "plans_without_major_defects": 36,
+    "share_clean": 1.0,
+    "major_per_plan": 0.0,
+    "minor_per_plan": 0.78,
+    "mean_quality": 95.3,
+    "mean_best_quality": 97.5,
+    "defects_by_kind": {
+      "dining as a corridor": 11,
+      "toilet opens into living": 9,
+      "kitchen next to toilet": 7,
+      "master not the biggest": 1
+    },
+    "seconds": 228.7
+  },
+  "rows": [
+    {
+      "case": "30x40 E 2BHK G+0",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 4,
+      "quality": 92,
+      "best_quality": 94,
+      "seconds": 14.1,
+      "examples": []
+    },
+    {
+      "case": "30x40 E 3BHK G+1 {'study': True}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 1,
+      "quality": 98,
+      "best_quality": 100,
+      "seconds": 32.2,
+      "examples": []
+    },
+    {
+      "case": "30x40 N 3BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 0,
+      "quality": 100,
+      "best_quality": 100,
+      "seconds": 16.3,
+      "examples": []
+    },
+    {
+      "case": "30x50 W 3BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 2,
+      "quality": 96,
+      "best_quality": 100,
+      "seconds": 32.1,
+      "examples": []
+    },
+    {
+      "case": "40x60 N 4BHK G+1 {'study': True}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 1,
+      "quality": 98,
+      "best_quality": 100,
+      "seconds": 24.1,
+      "examples": []
+    },
+    {
+      "case": "30x45 S 2BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 2,
+      "quality": 96,
+      "best_quality": 100,
+      "seconds": 15.1,
+      "examples": []
+    },
+    {
+      "case": "25x40 E 2BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 4,
+      "quality": 92,
+      "best_quality": 94,
+      "seconds": 2.4,
+      "examples": []
+    },
+    {
+      "case": "35x50 E 3BHK G+0",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 4,
+      "quality": 92,
+      "best_quality": 94,
+      "seconds": 20.1,
+      "examples": []
+    },
+    {
+      "case": "40x60 E 3BHK G+2 {'rental_unit': True}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 1,
+      "quality": 98,
+      "best_quality": 100,
+      "seconds": 48.1,
+      "examples": []
+    },
+    {
+      "case": "20x30 N 2BHK G+1 {'parking': False}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 4,
+      "quality": 92,
+      "best_quality": 94,
+      "seconds": 1.3,
+      "examples": []
+    },
+    {
+      "case": "20x40 N 2BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 3,
+      "quality": 94,
+      "best_quality": 94,
+      "seconds": 2.1,
+      "examples": []
+    },
+    {
+      "case": "30x40 W 3BHK G+1 {'vastu': 'strict'}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 2,
+      "quality": 96,
+      "best_quality": 100,
+      "seconds": 20.9,
+      "examples": []
+    }
+  ]
+}

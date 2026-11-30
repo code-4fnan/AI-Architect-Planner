@@ -1,0 +1,3 @@
+# Layout-proposal model (optional at runtime: without it the solver works alone)
+torch>=2.3          # CPU build: pip install torch --index-url https://download.pytorch.org/whl/cpu
+mlflow>=2.14        # optional experiment tracking (local ./mlruns)

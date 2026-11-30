@@ -1,0 +1,60 @@
+# Bengaluru (BBMP) rule pack for independent residential houses.
+#
+# IMPORTANT: these values are ILLUSTRATIVE, modelled on the structure of the
+# BBMP building bylaws / Revised Master Plan zoning regulations. They have NOT
+# been verified clause by clause. Before using a plan for anything real, check
+# every value against the current official bylaws and have a licensed
+# architect review the plan.
+city: bengaluru
+version: "0.1-illustrative"
+source_url: "https://bbmp.gov.in"
+
+# Setbacks in mm. Front/rear depend on plot depth, sides on plot width.
+setbacks:
+  by_depth:
+    - {max_mm: 12000, front: 1000, rear: 700, ref: "Setbacks table, plot depth up to 12 m"}
+    - {max_mm: 18000, front: 1500, rear: 1000, ref: "Setbacks table, plot depth 12-18 m"}
+    - {max_mm: 24000, front: 2000, rear: 1500, ref: "Setbacks table, plot depth 18-24 m"}
+    - {max_mm: 99999, front: 3000, rear: 2000, ref: "Setbacks table, plot depth above 24 m"}
+  by_width:
+    - {max_mm: 9000, left: 600, right: 600, ref: "Setbacks table, plot width up to 9 m"}
+    - {max_mm: 12000, left: 900, right: 900, ref: "Setbacks table, plot width 9-12 m"}
+    - {max_mm: 18000, left: 1200, right: 1200, ref: "Setbacks table, plot width 12-18 m"}
+    - {max_mm: 99999, left: 1500, right: 1500, ref: "Setbacks table, plot width above 18 m"}
+  corner_plot_side_equals_front: true
+
+# Maximum ground coverage as a fraction of plot area.
+coverage:
+  - {max_plot_m2: 360, value: 0.75, ref: "Ground coverage, plots up to 360 m2"}
+  - {max_plot_m2: 1000, value: 0.65, ref: "Ground coverage, plots 360-1000 m2"}
+  - {max_plot_m2: 999999, value: 0.50, ref: "Ground coverage, plots above 1000 m2"}
+
+# Floor area ratio by abutting road width.
+far:
+  - {max_road_mm: 9000, value: 1.75, ref: "FAR, road width below 9 m"}
+  - {max_road_mm: 12000, value: 2.0, ref: "FAR, road width 9-12 m"}
+  - {max_road_mm: 99999, value: 2.25, ref: "FAR, road width above 12 m"}
+
+# Number of floors (1 = ground only) by road width. Project scope caps at 3 (G+2).
+max_floors:
+  - {max_road_mm: 6000, value: 2, ref: "Height limit, road width below 6 m"}
+  - {max_road_mm: 99999, value: 3, ref: "Height limit, independent house scope (G+2)"}
+
+# Minimum room sizes (area m2, least width mm). Modelled on NBC-style norms.
+room_minimums:
+  living:   {area: 9.5,  width: 3000}
+  dining:   {area: 6.5,  width: 2400}
+  kitchen:  {area: 5.5,  width: 2100}
+  bedroom:  {area: 9.5,  width: 2700}
+  bath:     {area: 2.8,  width: 1500}
+  toilet:   {area: 2.8,  width: 1500}
+  pooja:    {area: 1.5,  width: 1200}
+  parking:  {area: 13.5, width: 2700}
+  stair:    {area: 6.0,  width: 2100}
+  lobby:    {area: 3.5,  width: 1500}
+  study:    {area: 7.0,  width: 2400}
+  utility:  {area: 2.5,  width: 1200}
+  foyer:    {area: 3.0,  width: 1500}
+
+min_window_fraction: 0.10   # window area >= 10% of floor area for habitable rooms
+floor_height_mm: 3000

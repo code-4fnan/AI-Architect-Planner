@@ -1,0 +1,12 @@
+{
+  "cases": 40,
+  "time_limit_s": 2.0,
+  "success_base": 0.925,
+  "success_gnn": 0.925,
+  "objective_base_mean": 3327.6216216216217,
+  "objective_gnn_mean": 3327.675675675676,
+  "gnn_better_or_equal_frac": 0.5675675675675675,
+  "time_base_median": 2.0063626766204834,
+  "time_gnn_median": 2.00681471824646,
+  "proposal_iou_vs_final": 0.11401818619176478
+}

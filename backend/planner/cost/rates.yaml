@@ -1,0 +1,34 @@
+# Default construction rates (INR). ILLUSTRATIVE Bengaluru ballpark figures for
+# a first estimate only; edit them in the app (Rates page / PUT /rates) with
+# current local quotes. Prices change often.
+as_of: "2026-11"
+currency: INR
+items:
+  brickwork:      {unit: m3,  basic: 6200,  standard: 6800,  premium: 7800,  label: "Brick / block masonry incl. mortar"}
+  rcc:            {unit: m3,  basic: 8500,  standard: 9500,  premium: 11000, label: "RCC concrete (slab, beams, columns, footings) excl. steel"}
+  steel:          {unit: kg,  basic: 72,    standard: 78,    premium: 85,    label: "Reinforcement steel (Fe500) incl. bending"}
+  plaster:        {unit: m2,  basic: 320,   standard: 380,   premium: 450,   label: "Cement plaster (both faces of walls, ceilings)"}
+  flooring:       {unit: m2,  basic: 900,   standard: 1600,  premium: 3500,  label: "Flooring (vitrified / granite / marble)"}
+  painting:       {unit: m2,  basic: 110,   standard: 170,   premium: 300,   label: "Putty, primer and paint"}
+  doors:          {unit: nos, basic: 9000,  standard: 15000, premium: 30000, label: "Doors with frames and hardware"}
+  main_door:      {unit: nos, basic: 25000, standard: 45000, premium: 90000, label: "Main door (teak / engineered)"}
+  windows:        {unit: m2,  basic: 4500,  standard: 7000,  premium: 12000, label: "Windows (aluminium / UPVC) with grills"}
+  waterproofing:  {unit: m2,  basic: 350,   standard: 500,   premium: 800,   label: "Terrace and wet-area waterproofing"}
+  electrical:     {unit: m2,  basic: 450,   standard: 650,   premium: 1100,  label: "Electrical wiring and fittings (per m2 built-up)"}
+  plumbing:       {unit: nos, basic: 30000, standard: 45000, premium: 90000, label: "Plumbing and sanitary per wet room"}
+  kitchen_platform: {unit: nos, basic: 30000, standard: 60000, premium: 150000, label: "Kitchen platform and sink"}
+  staircase:      {unit: nos, basic: 90000, standard: 130000, premium: 220000, label: "Staircase flight per floor incl. railing"}
+  excavation:     {unit: m3,  basic: 350,   standard: 400,   premium: 450,   label: "Excavation and backfilling"}
+contingency_pct: 8
+
+# Material factors used to show quantities (per unit of work).
+materials:
+  bricks_per_m3: 500          # 230 mm brick incl. mortar
+  cement_bags_per_m3_brick: 1.4
+  sand_m3_per_m3_brick: 0.30
+  cement_bags_per_m3_rcc: 8.0  # M20
+  sand_m3_per_m3_rcc: 0.45
+  aggregate_m3_per_m3_rcc: 0.90
+  cement_bags_per_m2_plaster: 0.12
+  sand_m3_per_m2_plaster: 0.018
+  steel_kg_per_m3_rcc: 95

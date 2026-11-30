@@ -1,0 +1,25 @@
+# docker compose up --build   ->  app on http://localhost:3000, API on http://localhost:8000/docs
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile, args: { WITH_ML: "1" } }
+    ports: ["8000:8000"]
+    environment:
+      - DATA_DIR=/data
+      - CORS_ORIGINS=http://localhost:3000
+      - PUBLIC_URL=http://localhost:3000
+      - OLLAMA_URL=http://ollama:11434
+      # - DATABASE_URL=postgresql+psycopg://planner:planner@db:5432/planner
+    volumes: ["planner-data:/data"]
+  web:
+    build: { context: ./frontend, args: { NEXT_PUBLIC_API_URL: "http://localhost:8000" } }
+    ports: ["3000:3000"]
+    depends_on: [api]
+  # Free local LLM. First run:  docker compose exec ollama ollama pull qwen2.5:7b-instruct
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]          # start with: docker compose --profile llm up
+    volumes: ["ollama:/root/.ollama"]
+    ports: ["11434:11434"]
+volumes:
+  planner-data:
+  ollama:

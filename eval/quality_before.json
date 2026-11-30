@@ -1,0 +1,195 @@
+{
+  "summary": {
+    "cases": 12,
+    "plans": 36,
+    "plans_without_major_defects": 13,
+    "share_clean": 0.361,
+    "major_per_plan": 0.92,
+    "minor_per_plan": 2.31,
+    "mean_quality": 66.1,
+    "mean_best_quality": 77.2,
+    "defects_by_kind": {
+      "long and narrow": 38,
+      "toilet opens into living": 27,
+      "pooja next to toilet": 16,
+      "no key furniture fits": 12,
+      "kitchen next to toilet": 10,
+      "corridor-like proportions": 5,
+      "dining as a corridor": 4,
+      "master not the biggest": 3,
+      "too narrow": 1
+    },
+    "seconds": 184.6
+  },
+  "rows": [
+    {
+      "case": "30x40 E 2BHK G+0",
+      "plans": 3,
+      "clean": 0,
+      "major": 5,
+      "minor": 6,
+      "quality": 51,
+      "best_quality": 66,
+      "seconds": 4.7,
+      "examples": [
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Toilet",
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Toilet"
+      ]
+    },
+    {
+      "case": "30x40 E 3BHK G+1 {'study': True}",
+      "plans": 3,
+      "clean": 0,
+      "major": 4,
+      "minor": 9,
+      "quality": 53,
+      "best_quality": 60,
+      "seconds": 22.2,
+      "examples": [
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Bath 2",
+        "Pooja shares a wall with Toilet",
+        "Dining: a dining table doesn't fit (doors or size get in the way)"
+      ]
+    },
+    {
+      "case": "30x40 N 3BHK G+1",
+      "plans": 3,
+      "clean": 0,
+      "major": 6,
+      "minor": 5,
+      "quality": 46,
+      "best_quality": 50,
+      "seconds": 19.9,
+      "examples": [
+        "Living: a sofa doesn't fit (doors or size get in the way)",
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Bath 2"
+      ]
+    },
+    {
+      "case": "30x50 W 3BHK G+1",
+      "plans": 3,
+      "clean": 0,
+      "major": 4,
+      "minor": 7,
+      "quality": 57,
+      "best_quality": 66,
+      "seconds": 24.1,
+      "examples": [
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Bath 2",
+        "Pooja shares a wall with Bath 2",
+        "Pooja shares a wall with Toilet"
+      ]
+    },
+    {
+      "case": "40x60 N 4BHK G+1 {'study': True}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 8,
+      "quality": 84,
+      "best_quality": 88,
+      "seconds": 24.1,
+      "examples": []
+    },
+    {
+      "case": "30x45 S 2BHK G+1",
+      "plans": 3,
+      "clean": 0,
+      "major": 3,
+      "minor": 6,
+      "quality": 66,
+      "best_quality": 72,
+      "seconds": 15.0,
+      "examples": [
+        "Pooja shares a wall with Bath 2",
+        "Pooja shares a wall with Bath 2",
+        "Pooja shares a wall with Bath 2"
+      ]
+    },
+    {
+      "case": "25x40 E 2BHK G+1",
+      "plans": 3,
+      "clean": 1,
+      "major": 2,
+      "minor": 5,
+      "quality": 75,
+      "best_quality": 88,
+      "seconds": 1.5,
+      "examples": [
+        "Pooja shares a wall with Toilet",
+        "Pooja shares a wall with Toilet"
+      ]
+    },
+    {
+      "case": "35x50 E 3BHK G+0",
+      "plans": 3,
+      "clean": 0,
+      "major": 6,
+      "minor": 9,
+      "quality": 39,
+      "best_quality": 78,
+      "seconds": 15.0,
+      "examples": [
+        "Pooja is a corridor-like 2.2:1 room",
+        "Living is a corridor-like 2.1:1 room",
+        "Pooja is a corridor-like 2.5:1 room",
+        "Bedroom 2 is a corridor-like 2.1:1 room"
+      ]
+    },
+    {
+      "case": "40x60 E 3BHK G+2 {'rental_unit': True}",
+      "plans": 3,
+      "clean": 2,
+      "major": 1,
+      "minor": 4,
+      "quality": 85,
+      "best_quality": 94,
+      "seconds": 36.1,
+      "examples": [
+        "Pooja (floor 1) shares a wall with Bath 2"
+      ]
+    },
+    {
+      "case": "20x30 N 2BHK G+1 {'parking': False}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 9,
+      "quality": 82,
+      "best_quality": 94,
+      "seconds": 1.2,
+      "examples": []
+    },
+    {
+      "case": "20x40 N 2BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 8,
+      "quality": 84,
+      "best_quality": 88,
+      "seconds": 1.9,
+      "examples": []
+    },
+    {
+      "case": "30x40 W 3BHK G+1 {'vastu': 'strict'}",
+      "plans": 3,
+      "clean": 1,
+      "major": 2,
+      "minor": 7,
+      "quality": 71,
+      "best_quality": 82,
+      "seconds": 18.9,
+      "examples": [
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Dining: a dining table doesn't fit (doors or size get in the way)"
+      ]
+    }
+  ]
+}

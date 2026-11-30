@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-night-900 text-sand-50 antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(232,153,47,0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(90,120,170,0.10), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: rgba(245,181,68,0.35); }
+
+h1 { @apply font-display text-4xl leading-tight tracking-tight text-white md:text-5xl; }
+h2 { @apply font-display text-2xl tracking-tight text-white; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm; }
+  .glass { @apply rounded-2xl border border-white/10 bg-night-900/60 shadow-2xl backdrop-blur-xl; }
+  .paper { @apply rounded-2xl bg-sand-50 text-night-900 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-gradient-to-b from-ember-400 to-ember-500 text-night-950 shadow-[0_8px_30px_-8px_rgba(245,181,68,0.6)] hover:from-ember-300 hover:to-ember-400; }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[0.04] text-sand-50 hover:border-white/25 hover:bg-white/[0.08]; }
+  .btn-lg { @apply px-7 py-3.5 text-base; }
+
+  .input { @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-ember-400/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-ember-400/10; }
+  .label { @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-white/45; }
+  .chip { @apply rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/75 transition hover:border-ember-400/50 hover:text-white disabled:opacity-40; }
+  .chip-on { @apply rounded-full border border-ember-400/70 bg-ember-400/15 px-3.5 py-1.5 text-sm font-medium text-ember-300 transition; }
+
+  .seg { @apply flex items-center gap-0.5 rounded-full border border-white/10 bg-night-900/70 p-1 shadow-xl backdrop-blur-xl; }
+  .seg > button { @apply flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white/65 transition hover:text-white; }
+  .seg > button.seg-on { @apply bg-white text-night-950 shadow; }
+
+  .icon-btn { @apply flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-night-900/70 text-sm text-white/80 backdrop-blur-xl transition hover:border-white/30 hover:text-white disabled:opacity-30; }
+  .icon-btn-hi { @apply border-ember-400/60 bg-ember-400 text-night-950 hover:bg-ember-300 hover:text-night-950; }
+
+  .room-tag { @apply flex select-none flex-col items-center whitespace-nowrap rounded-full border border-white/20 bg-night-900/75 px-3 py-1 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-ember-300; }
+  .room-tag span { @apply text-[9px] font-normal text-white/55; }
+  .room-tag-on { @apply border-ember-300 bg-ember-400 text-night-950; }
+  .room-tag-on span { @apply text-night-950/70; }
+
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.22em] text-ember-300/90; }
+  .text-gradient { @apply bg-gradient-to-r from-sand-50 via-sand-100 to-ember-300 bg-clip-text text-transparent; }
+  .skeleton { @apply animate-shimmer rounded-xl bg-[linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.08),rgba(255,255,255,0.03))] bg-[length:200%_100%]; }
+}
+
+/* form controls inside dark UI */
+select { @apply rounded-lg border border-white/10 bg-night-800 px-2 py-1 text-sm text-white; }
+input[type="checkbox"] { accent-color: #F5B544; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* blueprint drawing animation (GeneratingCard) */
+@keyframes bp-draw { to { stroke-dashoffset: 0; } }
+@keyframes bp-fill { from { opacity: 0; transform: scale(0.96); } to { opacity: 0.9; transform: none; } }
+@keyframes bp-scan { from { transform: translateY(-40px); } to { transform: translateY(var(--h)); } }
+.bp-draw { animation: bp-draw 0.8s ease forwards; }
+.bp-fill { opacity: 0; transform-box: fill-box; transform-origin: center; animation: bp-fill 0.6s ease forwards; }
+.bp-scan { animation: bp-scan 2.6s linear infinite; }

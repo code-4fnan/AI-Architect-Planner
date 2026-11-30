@@ -1,0 +1,1949 @@
+{
+  "summary": {
+    "cases": 60,
+    "plans_per_case": 3,
+    "llm_used": false,
+    "plan_success_rate": 0.9333333333333333,
+    "compliance_rate": 1.0,
+    "requirement_coverage": 1.0,
+    "parsing_accuracy": 0.9972222222222222,
+    "carpet_ratio": 0.8646755952380952,
+    "vastu_avg_when_preferred": 75.65,
+    "generation_seconds_median": 15.1,
+    "generation_seconds_p90": 24.1,
+    "edit_success_rate": 0.9464285714285714,
+    "edit_rooms_moved_median": 0.0,
+    "cost_per_sqft_median": 1953.0,
+    "total_minutes": 19.5
+  },
+  "cases": [
+    {
+      "case": 0,
+      "brief": "30*50 feet plot, east facing, 2 floors, 2BHK, with pooja room, parking for one car, budget 80 lakh, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        50
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 16.6,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8623333333333333,
+      "vastu": 84,
+      "overall_top": 89,
+      "cost_per_sqft": 1972,
+      "edits": [
+        {
+          "instr": "swap the kitchen and the toilet",
+          "ok": true,
+          "why": "kitchen/toilet moved towards each other's place",
+          "rooms_moved": 10,
+          "rooms": 13
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "brief": "40x50 plot in Bangalore, north-facing, duplex, 3 BHK, need a puja room, car parking, separate rental unit, Rs 35 lakhs, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": true,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8793333333333333,
+      "vastu": 63,
+      "overall_top": 92,
+      "cost_per_sqft": 1776,
+      "edits": [
+        {
+          "instr": "remove the pooja room",
+          "ok": true,
+          "why": "pooja absent",
+          "rooms_moved": 0,
+          "rooms": 19
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "brief": "20*30 feet plot, east-facing, G+2, 2BHK, no parking needed, Rs 25 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        20,
+        30
+      ],
+      "floors": 3,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 0.6,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8283333333333333,
+      "vastu": 77,
+      "overall_top": 92,
+      "cost_per_sqft": 2676,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": false,
+          "why": "No valid layout found (INFEASIBLE). Try fewer rooms, smaller sizes, more floors or a bigger plot."
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "brief": "35*50 feet site, west facing, 3 floors, 4 bedrooms, need a puja room, parking for one car, home office for work from home, Rs 25 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 3,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.861,
+      "vastu": 65,
+      "overall_top": 84,
+      "cost_per_sqft": 1934,
+      "edits": [
+        {
+          "instr": "swap the kitchen and the toilet",
+          "ok": true,
+          "why": "kitchen/toilet moved towards each other's place",
+          "rooms_moved": 3,
+          "rooms": 20
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "brief": "30*60 feet plot, west facing, G+1, 4 BHK, prayer room, no parking needed, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        60
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.881,
+      "vastu": 63.333333333333336,
+      "overall_top": 87,
+      "cost_per_sqft": 1886,
+      "edits": [
+        {
+          "instr": "make the master bedroom bigger",
+          "ok": true,
+          "why": "master_bed 21.6->28.1 m2",
+          "rooms_moved": 1,
+          "rooms": 16
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "brief": "50 x 80 ft site, facing east, G+1, 3 bedrooms, prayer room, garage, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8583333333333333,
+      "vastu": 76,
+      "overall_top": 88,
+      "cost_per_sqft": 1983,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "brief": "20 by 30 plot, east facing, 3 floors, 2 BHK, garage, elderly parents, Rs 80 lakhs, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        20,
+        30
+      ],
+      "floors": 3,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 0,
+      "seconds": 0.1,
+      "problems": [
+        "No valid layout found (INFEASIBLE). Try fewer rooms, smaller sizes, more floors or a bigger plot."
+      ]
+    },
+    {
+      "case": 7,
+      "brief": "40x60 plot in Bangalore, facing south, G+1, 4 BHK, prayer room, car parking, home office for work from home, parents stay with us, budget 50 lakh, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.873,
+      "vastu": 74.33333333333333,
+      "overall_top": 88,
+      "cost_per_sqft": 1799,
+      "edits": [
+        {
+          "instr": "remove the pooja room",
+          "ok": true,
+          "why": "pooja absent",
+          "rooms_moved": 0,
+          "rooms": 18
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "brief": "30 by 50 plot in Bangalore, east-facing, 3 floors, 3BHK, prayer room, garage, Rs 35 lakhs, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        50
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8423333333333333,
+      "vastu": 84.66666666666667,
+      "overall_top": 88,
+      "cost_per_sqft": 2217,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "brief": "25 x 40 ft plot in Bangalore, south-facing, 2 floors, 2 BHK, prayer room, garage, budget 25 lakh, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        25,
+        40
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 3.2,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8433333333333333,
+      "vastu": 52.666666666666664,
+      "overall_top": 86,
+      "cost_per_sqft": 2224,
+      "edits": [
+        {
+          "instr": "make the master bedroom bigger",
+          "ok": true,
+          "why": "master_bed 15.8->20.5 m2",
+          "rooms_moved": 1,
+          "rooms": 10
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "brief": "40*50 feet site, south-facing, G+1, 2BHK, with pooja room, car parking, budget 35 lakh, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8726666666666667,
+      "vastu": 71,
+      "overall_top": 85,
+      "cost_per_sqft": 1869,
+      "edits": [
+        {
+          "instr": "make the master bedroom bigger",
+          "ok": true,
+          "why": "master_bed 21.6->28.8 m2",
+          "rooms_moved": 0,
+          "rooms": 13
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "brief": "25x40 plot in Bangalore, facing west, duplex, 4BHK, need a puja room, no parking needed, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        25,
+        40
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.861,
+      "vastu": 40.666666666666664,
+      "overall_top": 95,
+      "cost_per_sqft": 2184,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": false,
+          "why": "No valid layout found (INFEASIBLE). Try fewer rooms, smaller sizes, more floors or a bigger plot."
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "brief": "20x30 site, facing north, G+1, 2 BHK, need a puja room, parking for one car, home office for work from home, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        20,
+        30
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 0,
+      "seconds": 0.0,
+      "problems": [
+        "Floor 1: rooms need at least 43.8 m2 but only 36.5 m2 can be built per floor"
+      ]
+    },
+    {
+      "case": 13,
+      "brief": "50 x 80 ft plot in Bangalore, east facing, 3 floors, 3 BHK, prayer room, garage, Rs 25 lakhs, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8503333333333333,
+      "vastu": 79,
+      "overall_top": 80,
+      "cost_per_sqft": 2090,
+      "edits": [
+        {
+          "instr": "move the pooja to the north east",
+          "ok": true,
+          "why": "pooja now in NE",
+          "rooms_moved": 0,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 14,
+      "brief": "50*80 feet plot in Bangalore, facing south, duplex, 4BHK, with pooja room, garage, Rs 25 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8616666666666667,
+      "vastu": 70,
+      "overall_top": 85,
+      "cost_per_sqft": 1906,
+      "edits": [
+        {
+          "instr": "make the master bedroom bigger",
+          "ok": true,
+          "why": "master_bed 20.8->27.0 m2",
+          "rooms_moved": 1,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 15,
+      "brief": "40 x 60 ft plot in Bangalore, facing south, single floor, 2 bedrooms, car parking, Rs 80 lakhs, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 1,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8863333333333333,
+      "vastu": 61.333333333333336,
+      "overall_top": 80,
+      "cost_per_sqft": 1806,
+      "edits": [
+        {
+          "instr": "make the master bedroom bigger",
+          "ok": true,
+          "why": "master_bed 21.6->25.7 m2",
+          "rooms_moved": 0,
+          "rooms": 10
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "brief": "40 by 60 plot, south-facing, G+2, 3 bedrooms, prayer room, car parking, Rs 35 lakhs, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 24.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8616666666666667,
+      "vastu": 43.666666666666664,
+      "overall_top": 78,
+      "cost_per_sqft": 1944,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 1,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "brief": "40 by 50 plot, facing north, G+1, 3 bedrooms, prayer room, no parking needed, rent out ground floor as 1BHK, no vastu",
+      "parse_ok": 11,
+      "parse_n": 12,
+      "parse_wrong": [
+        "bhk: expected 3, got 1"
+      ],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": true,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.879,
+      "vastu": 57,
+      "overall_top": 94,
+      "cost_per_sqft": 1879,
+      "edits": [
+        {
+          "instr": "remove the pooja room",
+          "ok": true,
+          "why": "pooja absent",
+          "rooms_moved": 0,
+          "rooms": 18
+        }
+      ]
+    },
+    {
+      "case": 18,
+      "brief": "35 by 50 plot, south facing, G+1, 2 BHK, parking for one car, Rs 50 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8713333333333333,
+      "vastu": 69.33333333333333,
+      "overall_top": 84,
+      "cost_per_sqft": 1861,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 0,
+          "rooms": 12
+        }
+      ]
+    },
+    {
+      "case": 19,
+      "brief": "30*60 feet plot, east facing, 3 floors, 3 bedrooms, garage, budget 25 lakh, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        60
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8606666666666667,
+      "vastu": 77.33333333333333,
+      "overall_top": 85,
+      "cost_per_sqft": 2030,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 0,
+          "rooms": 16
+        }
+      ]
+    },
+    {
+      "case": 20,
+      "brief": "30*60 feet plot, facing south, 2 floors, 3 BHK, prayer room, parking for one car, Rs 25 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        60
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8653333333333333,
+      "vastu": 60.666666666666664,
+      "overall_top": 85,
+      "cost_per_sqft": 1890,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 21,
+      "brief": "30*40 feet site, north facing, G+2, 3BHK, prayer room, car parking, Rs 35 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 10.3,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.831,
+      "vastu": 73.33333333333333,
+      "overall_top": 82,
+      "cost_per_sqft": 2400,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 22,
+      "brief": "30x50 plot in Bangalore, north-facing, 2 floors, 2 bedrooms, prayer room, garage, parents stay with us, budget 25 lakh, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        50
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.859,
+      "vastu": 65.66666666666667,
+      "overall_top": 89,
+      "cost_per_sqft": 2069,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 20.2->22.9 m2",
+          "rooms_moved": 0,
+          "rooms": 13
+        }
+      ]
+    },
+    {
+      "case": 23,
+      "brief": "40x50 site, south-facing, duplex, 3 BHK, with pooja room, parking for one car, Rs 80 lakhs, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8706666666666667,
+      "vastu": 69.33333333333333,
+      "overall_top": 90,
+      "cost_per_sqft": 1846,
+      "edits": [
+        {
+          "instr": "swap the kitchen and the toilet",
+          "ok": true,
+          "why": "kitchen/toilet moved towards each other's place",
+          "rooms_moved": 6,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 24,
+      "brief": "30 by 60 plot in Bangalore, facing south, single floor, 3 bedrooms, with pooja room, garage, budget 50 lakh, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        60
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8803333333333333,
+      "vastu": 60.333333333333336,
+      "overall_top": 80,
+      "cost_per_sqft": 1954,
+      "edits": [
+        {
+          "instr": "move the pooja to the north east",
+          "ok": true,
+          "why": "pooja now in NE",
+          "rooms_moved": 0,
+          "rooms": 11
+        }
+      ]
+    },
+    {
+      "case": 25,
+      "brief": "35 x 50 ft plot, facing south, G+2, 3 bedrooms, car parking, elderly parents, Rs 35 lakhs, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8566666666666667,
+      "vastu": 66,
+      "overall_top": 80,
+      "cost_per_sqft": 2042,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 7.6->9.7 m2",
+          "rooms_moved": 0,
+          "rooms": 16
+        }
+      ]
+    },
+    {
+      "case": 26,
+      "brief": "40 by 60 plot in Bangalore, east facing, single floor, 2 bedrooms, prayer room, parking for one car, parents stay with us, Rs 50 lakhs, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 1,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8803333333333333,
+      "vastu": 91.66666666666667,
+      "overall_top": 94,
+      "cost_per_sqft": 1878,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 12.2->14.4 m2",
+          "rooms_moved": 0,
+          "rooms": 11
+        }
+      ]
+    },
+    {
+      "case": 27,
+      "brief": "40 x 50 ft plot, facing north, duplex, 3BHK, need a puja room, no parking needed, a study, elderly parents, Rs 25 lakhs, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.874,
+      "vastu": 97,
+      "overall_top": 94,
+      "cost_per_sqft": 1952,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 13.0->15.2 m2",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 28,
+      "brief": "30*45 feet plot, facing north, G+1, 2 bedrooms, garage, Rs 35 lakhs, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        45
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 13.6,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8596666666666667,
+      "vastu": 87.66666666666667,
+      "overall_top": 91,
+      "cost_per_sqft": 2060,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 12
+        }
+      ]
+    },
+    {
+      "case": 29,
+      "brief": "30 by 60 site, facing west, G+1, 3 BHK, need a puja room, parking for one car, budget 25 lakh, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        60
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8736666666666667,
+      "vastu": 71.33333333333333,
+      "overall_top": 87,
+      "cost_per_sqft": 1849,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 11.9->14.0 m2",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 30,
+      "brief": "50x80 site, west facing, G+2, 2 bedrooms, parking for one car, budget 80 lakh, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 3,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8466666666666667,
+      "vastu": 80.66666666666667,
+      "overall_top": 84,
+      "cost_per_sqft": 2083,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 24.8->33.9 m2",
+          "rooms_moved": 0,
+          "rooms": 14
+        }
+      ]
+    },
+    {
+      "case": 31,
+      "brief": "40*60 feet plot, east-facing, G+1, 4 bedrooms, car parking, Rs 35 lakhs, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8686666666666667,
+      "vastu": 59,
+      "overall_top": 91,
+      "cost_per_sqft": 1782,
+      "edits": [
+        {
+          "instr": "swap the kitchen and the toilet",
+          "ok": true,
+          "why": "kitchen/toilet moved towards each other's place",
+          "rooms_moved": 2,
+          "rooms": 16
+        }
+      ]
+    },
+    {
+      "case": 32,
+      "brief": "50 by 80 site, facing east, ground floor only, 3 BHK, garage, budget 50 lakh, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8743333333333333,
+      "vastu": 61.666666666666664,
+      "overall_top": 90,
+      "cost_per_sqft": 1890,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 12
+        }
+      ]
+    },
+    {
+      "case": 33,
+      "brief": "40 by 60 site, north facing, 3 floors, 4BHK, car parking, parents stay with us, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 3,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8656666666666667,
+      "vastu": 87.66666666666667,
+      "overall_top": 91,
+      "cost_per_sqft": 1948,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 18
+        }
+      ]
+    },
+    {
+      "case": 34,
+      "brief": "30*40 feet site, north facing, 2 floors, 3 bedrooms, prayer room, car parking, rent out ground floor as 1BHK, Rs 35 lakhs, vastu preferred",
+      "parse_ok": 11,
+      "parse_n": 12,
+      "parse_wrong": [
+        "bhk: expected 3, got 1"
+      ],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": true,
+      "vastu_mode": "preferred",
+      "n_plans": 2,
+      "seconds": 48.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8645,
+      "vastu": 71,
+      "overall_top": 90,
+      "cost_per_sqft": 1996,
+      "edits": [
+        {
+          "instr": "move the pooja to the north east",
+          "ok": true,
+          "why": "pooja now in NE",
+          "rooms_moved": 0,
+          "rooms": 14
+        }
+      ]
+    },
+    {
+      "case": 35,
+      "brief": "30 by 40 site, west-facing, ground floor only, 3 BHK, with pooja room, car parking, Rs 80 lakhs, vastu preferred",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 6.2,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.862,
+      "vastu": 69.33333333333333,
+      "overall_top": 80,
+      "cost_per_sqft": 2054,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": false,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 8
+        }
+      ]
+    },
+    {
+      "case": 36,
+      "brief": "40 by 60 plot, facing east, G+2, 2 bedrooms, parking for one car, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        60
+      ],
+      "floors": 3,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8543333333333333,
+      "vastu": 48.333333333333336,
+      "overall_top": 90,
+      "cost_per_sqft": 1970,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 3,
+          "rooms": 14
+        }
+      ]
+    },
+    {
+      "case": 37,
+      "brief": "20 x 30 ft plot in Bangalore, facing north, 2 floors, 2 BHK, with pooja room, car parking, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        20,
+        30
+      ],
+      "floors": 2,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 0,
+      "seconds": 0.0,
+      "problems": [
+        "Floor 1: rooms need at least 36.8 m2 but only 36.5 m2 can be built per floor"
+      ]
+    },
+    {
+      "case": 38,
+      "brief": "35 by 50 site, south facing, single floor, 3 BHK, need a puja room, parking for one car, elderly parents, Rs 25 lakhs, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8846666666666667,
+      "vastu": 60.333333333333336,
+      "overall_top": 84,
+      "cost_per_sqft": 1918,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 7,
+          "rooms": 11
+        }
+      ]
+    },
+    {
+      "case": 39,
+      "brief": "30 x 50 ft plot, east facing, single floor, 2BHK, no parking needed, Rs 35 lakhs, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        50
+      ],
+      "floors": 1,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 3.9,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.89,
+      "vastu": 57.666666666666664,
+      "overall_top": 88,
+      "cost_per_sqft": 1940,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 23.9->27.0 m2",
+          "rooms_moved": 0,
+          "rooms": 7
+        }
+      ]
+    },
+    {
+      "case": 40,
+      "brief": "35 x 50 ft site, east-facing, 2 floors, 4 BHK, prayer room, car parking, elderly parents, budget 25 lakh, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 24.4,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8736666666666667,
+      "vastu": 76.66666666666667,
+      "overall_top": 89,
+      "cost_per_sqft": 1832,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 41,
+      "brief": "40*50 feet site, facing north, G+2, 3BHK, with pooja room, car parking, budget 50 lakh, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8626666666666667,
+      "vastu": 86,
+      "overall_top": 92,
+      "cost_per_sqft": 1988,
+      "edits": [
+        {
+          "instr": "move the pooja to the north east",
+          "ok": true,
+          "why": "pooja now in NE",
+          "rooms_moved": 0,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 42,
+      "brief": "40*50 feet plot, north-facing, single floor, 3BHK, with pooja room, car parking, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.889,
+      "vastu": 86.33333333333333,
+      "overall_top": 90,
+      "cost_per_sqft": 1876,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 11.9->14.0 m2",
+          "rooms_moved": 0,
+          "rooms": 11
+        }
+      ]
+    },
+    {
+      "case": 43,
+      "brief": "30*50 feet plot, south facing, G+1, 4 bedrooms, need a puja room, parking for one car, budget 80 lakh, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        50
+      ],
+      "floors": 2,
+      "bhk": 4,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 24.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.867,
+      "vastu": 63.333333333333336,
+      "overall_top": 86,
+      "cost_per_sqft": 1948,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 10.8->13.5 m2",
+          "rooms_moved": 0,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 44,
+      "brief": "30 x 40 ft plot in Bangalore, facing west, 3 floors, 3 BHK, need a puja room, car parking, rent out ground floor as 1BHK, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": true,
+      "vastu_mode": "preferred",
+      "n_plans": 1,
+      "seconds": 72.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.857,
+      "vastu": 64,
+      "overall_top": 78,
+      "cost_per_sqft": 2147,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 1,
+          "rooms": 21
+        }
+      ]
+    },
+    {
+      "case": 45,
+      "brief": "25 x 40 ft plot in Bangalore, facing east, 2 floors, 3 BHK, with pooja room, parking for one car, Rs 80 lakhs, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        25,
+        40
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 13.6,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.845,
+      "vastu": 63.333333333333336,
+      "overall_top": 93,
+      "cost_per_sqft": 2119,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 13
+        }
+      ]
+    },
+    {
+      "case": 46,
+      "brief": "40*50 feet plot in Bangalore, west-facing, single floor, 2 BHK, with pooja room, parking for one car, Rs 50 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        40,
+        50
+      ],
+      "floors": 1,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8923333333333333,
+      "vastu": 72.33333333333333,
+      "overall_top": 83,
+      "cost_per_sqft": 1837,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 24.3->28.4 m2",
+          "rooms_moved": 0,
+          "rooms": 10
+        }
+      ]
+    },
+    {
+      "case": 47,
+      "brief": "30x40 plot, north facing, ground floor only, 2BHK, car parking, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 1,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 10.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8616666666666667,
+      "vastu": 59,
+      "overall_top": 92,
+      "cost_per_sqft": 2084,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 2,
+          "rooms": 8
+        }
+      ]
+    },
+    {
+      "case": 48,
+      "brief": "50x80 plot in Bangalore, facing north, 3 floors, 2BHK, with pooja room, no parking needed, elderly parents, budget 35 lakh, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 3,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 15.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8483333333333333,
+      "vastu": 91,
+      "overall_top": 87,
+      "cost_per_sqft": 2271,
+      "edits": [
+        {
+          "instr": "remove the pooja room",
+          "ok": true,
+          "why": "pooja absent",
+          "rooms_moved": 0,
+          "rooms": 14
+        }
+      ]
+    },
+    {
+      "case": 49,
+      "brief": "35 x 50 ft plot, east-facing, G+1, 3BHK, need a puja room, car parking, Rs 80 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 1.5,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.863,
+      "vastu": 98.33333333333333,
+      "overall_top": 88,
+      "cost_per_sqft": 1930,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 50,
+      "brief": "35 by 50 plot in Bangalore, facing east, ground floor only, 1 BHK, prayer room, car parking, budget 50 lakh, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        35,
+        50
+      ],
+      "floors": 1,
+      "bhk": 1,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 13.4,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.884,
+      "vastu": 91.33333333333333,
+      "overall_top": 93,
+      "cost_per_sqft": 1885,
+      "edits": [
+        {
+          "instr": "make the kitchen bigger",
+          "ok": true,
+          "why": "kitchen 11.9->14.0 m2",
+          "rooms_moved": 0,
+          "rooms": 9
+        }
+      ]
+    },
+    {
+      "case": 51,
+      "brief": "30 by 45 plot, east facing, G+2, 3 BHK, need a puja room, car parking, budget 25 lakh, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        45
+      ],
+      "floors": 3,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 24.1,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.84,
+      "vastu": 73,
+      "overall_top": 89,
+      "cost_per_sqft": 2286,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 13.9->16.4 m2",
+          "rooms_moved": 3,
+          "rooms": 17
+        }
+      ]
+    },
+    {
+      "case": 52,
+      "brief": "30*40 feet plot, south-facing, duplex, 3 BHK, need a puja room, no parking needed, rent out ground floor as 1BHK, budget 50 lakh, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": true,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8633333333333333,
+      "vastu": 43,
+      "overall_top": 93,
+      "cost_per_sqft": 2148,
+      "edits": [
+        {
+          "instr": "make the master bedroom bigger",
+          "ok": true,
+          "why": "master_bed 11.9->13.9 m2",
+          "rooms_moved": 0,
+          "rooms": 13
+        }
+      ]
+    },
+    {
+      "case": 53,
+      "brief": "30x40 site, facing north, 2 floors, 3 bedrooms, need a puja room, garage, Rs 35 lakhs, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        40
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 22.3,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8486666666666667,
+      "vastu": 79,
+      "overall_top": 93,
+      "cost_per_sqft": 2149,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 54,
+      "brief": "25*40 feet plot, facing west, single floor, 1BHK, parking for one car, budget 50 lakh, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        25,
+        40
+      ],
+      "floors": 1,
+      "bhk": 1,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 3,
+      "seconds": 0.4,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.869,
+      "vastu": 62.666666666666664,
+      "overall_top": 85,
+      "cost_per_sqft": 2239,
+      "edits": [
+        {
+          "instr": "move the kitchen to the south-east",
+          "ok": true,
+          "why": "kitchen now in SE",
+          "rooms_moved": 0,
+          "rooms": 6
+        }
+      ]
+    },
+    {
+      "case": 55,
+      "brief": "30 x 45 ft plot in Bangalore, facing north, 3 floors, 2BHK, parking for one car, follow vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        45
+      ],
+      "floors": 3,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "preferred",
+      "n_plans": 3,
+      "seconds": 12.8,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.84,
+      "vastu": 83.33333333333333,
+      "overall_top": 89,
+      "cost_per_sqft": 2154,
+      "edits": [
+        {
+          "instr": "add a study",
+          "ok": true,
+          "why": "study present",
+          "rooms_moved": 0,
+          "rooms": 14
+        }
+      ]
+    },
+    {
+      "case": 56,
+      "brief": "25 by 40 site, facing west, ground floor only, 3 bedrooms, garage, Rs 35 lakhs, strictly vastu compliant",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        25,
+        40
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "strict",
+      "n_plans": 0,
+      "seconds": 1.5,
+      "problems": [
+        "No valid layout found (INFEASIBLE). Try fewer rooms, smaller sizes, more floors or a bigger plot."
+      ]
+    },
+    {
+      "case": 57,
+      "brief": "30x60 plot in Bangalore, east facing, duplex, 3 BHK, need a puja room, garage, budget 35 lakh, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        60
+      ],
+      "floors": 2,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 24.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8743333333333333,
+      "vastu": 53.333333333333336,
+      "overall_top": 94,
+      "cost_per_sqft": 1832,
+      "edits": [
+        {
+          "instr": "remove the pooja room",
+          "ok": true,
+          "why": "pooja absent",
+          "rooms_moved": 0,
+          "rooms": 15
+        }
+      ]
+    },
+    {
+      "case": 58,
+      "brief": "30 x 50 ft site, facing north, single floor, 2BHK, prayer room, parking for one car, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        30,
+        50
+      ],
+      "floors": 1,
+      "bhk": 2,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.8776666666666667,
+      "vastu": 63.333333333333336,
+      "overall_top": 88,
+      "cost_per_sqft": 1923,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 19.8->23.4 m2",
+          "rooms_moved": 1,
+          "rooms": 9
+        }
+      ]
+    },
+    {
+      "case": 59,
+      "brief": "50*80 feet plot in Bangalore, facing east, ground floor only, 3 bedrooms, garage, budget 35 lakh, no vastu",
+      "parse_ok": 12,
+      "parse_n": 12,
+      "parse_wrong": [],
+      "plot_ft": [
+        50,
+        80
+      ],
+      "floors": 1,
+      "bhk": 3,
+      "rental": false,
+      "vastu_mode": "none",
+      "n_plans": 3,
+      "seconds": 15.0,
+      "problems": [],
+      "compliant_frac": 1.0,
+      "coverage": 1.0,
+      "carpet_ratio": 0.87,
+      "vastu": 58.333333333333336,
+      "overall_top": 92,
+      "cost_per_sqft": 1962,
+      "edits": [
+        {
+          "instr": "make the living room 15% larger",
+          "ok": true,
+          "why": "living 25.2->32.1 m2",
+          "rooms_moved": 0,
+          "rooms": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+mlruns/
+node_modules/
+frontend/.next/
+frontend/out/
+.env
+*.log
+ml/data/rplan*.jsonl
+# local environments and data (never commit)
+.venv/
+backend/.venv/
+venv/
+*.db
+*.sqlite3
+.env.local
+frontend/.env.local
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Claude Code local settings
+.claude/
+*.tsbuildinfo

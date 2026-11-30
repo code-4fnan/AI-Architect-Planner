@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "cases": 12,
+    "plans": 36,
+    "plans_without_major_defects": 21,
+    "share_clean": 0.583,
+    "major_per_plan": 0.44,
+    "minor_per_plan": 0.86,
+    "mean_quality": 85.1,
+    "mean_best_quality": 91.8,
+    "defects_by_kind": {
+      "pooja next to toilet": 13,
+      "dining as a corridor": 11,
+      "kitchen next to toilet": 10,
+      "toilet opens into living": 9,
+      "no key furniture fits": 3,
+      "master not the biggest": 1
+    },
+    "seconds": 219.1
+  },
+  "rows": [
+    {
+      "case": "30x40 E 2BHK G+0",
+      "plans": 3,
+      "clean": 0,
+      "major": 4,
+      "minor": 4,
+      "quality": 63,
+      "best_quality": 72,
+      "seconds": 7.1,
+      "examples": [
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Master bath",
+        "Dining: a dining table doesn't fit (doors or size get in the way)",
+        "Pooja shares a wall with Toilet"
+      ]
+    },
+    {
+      "case": "30x40 E 3BHK G+1 {'study': True}",
+      "plans": 3,
+      "clean": 2,
+      "major": 1,
+      "minor": 3,
+      "quality": 87,
+      "best_quality": 100,
+      "seconds": 24.1,
+      "examples": [
+        "Dining: a dining table doesn't fit (doors or size get in the way)"
+      ]
+    },
+    {
+      "case": "30x40 N 3BHK G+1",
+      "plans": 3,
+      "clean": 2,
+      "major": 1,
+      "minor": 0,
+      "quality": 93,
+      "best_quality": 100,
+      "seconds": 21.8,
+      "examples": [
+        "Pooja shares a wall with Bath 2"
+      ]
+    },
+    {
+      "case": "30x50 W 3BHK G+1",
+      "plans": 3,
+      "clean": 1,
+      "major": 2,
+      "minor": 3,
+      "quality": 79,
+      "best_quality": 88,
+      "seconds": 24.1,
+      "examples": [
+        "Pooja shares a wall with Toilet",
+        "Pooja shares a wall with Bath 2"
+      ]
+    },
+    {
+      "case": "40x60 N 4BHK G+1 {'study': True}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 3,
+      "quality": 94,
+      "best_quality": 94,
+      "seconds": 24.1,
+      "examples": []
+    },
+    {
+      "case": "30x45 S 2BHK G+1",
+      "plans": 3,
+      "clean": 1,
+      "major": 2,
+      "minor": 1,
+      "quality": 83,
+      "best_quality": 94,
+      "seconds": 15.1,
+      "examples": [
+        "Pooja shares a wall with Bath 2",
+        "Pooja shares a wall with Bath 2"
+      ]
+    },
+    {
+      "case": "25x40 E 2BHK G+1",
+      "plans": 3,
+      "clean": 0,
+      "major": 3,
+      "minor": 4,
+      "quality": 70,
+      "best_quality": 72,
+      "seconds": 2.7,
+      "examples": [
+        "Pooja shares a wall with Toilet",
+        "Pooja shares a wall with Toilet",
+        "Pooja shares a wall with Toilet"
+      ]
+    },
+    {
+      "case": "35x50 E 3BHK G+0",
+      "plans": 3,
+      "clean": 1,
+      "major": 2,
+      "minor": 3,
+      "quality": 79,
+      "best_quality": 94,
+      "seconds": 15.1,
+      "examples": [
+        "Pooja shares a wall with Toilet",
+        "Pooja shares a wall with Master bath"
+      ]
+    },
+    {
+      "case": "40x60 E 3BHK G+2 {'rental_unit': True}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 3,
+      "quality": 94,
+      "best_quality": 100,
+      "seconds": 60.1,
+      "examples": []
+    },
+    {
+      "case": "20x30 N 2BHK G+1 {'parking': False}",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 4,
+      "quality": 92,
+      "best_quality": 94,
+      "seconds": 1.1,
+      "examples": []
+    },
+    {
+      "case": "20x40 N 2BHK G+1",
+      "plans": 3,
+      "clean": 3,
+      "major": 0,
+      "minor": 3,
+      "quality": 94,
+      "best_quality": 94,
+      "seconds": 2.5,
+      "examples": []
+    },
+    {
+      "case": "30x40 W 3BHK G+1 {'vastu': 'strict'}",
+      "plans": 3,
+      "clean": 2,
+      "major": 1,
+      "minor": 0,
+      "quality": 93,
+      "best_quality": 100,
+      "seconds": 21.5,
+      "examples": [
+        "Pooja shares a wall with Toilet"
+      ]
+    }
+  ]
+}

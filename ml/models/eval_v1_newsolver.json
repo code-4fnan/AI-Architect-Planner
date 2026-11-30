@@ -1,0 +1,15 @@
+{
+  "cases": 40,
+  "time_limit_s": 2.0,
+  "success_base": 0.95,
+  "success_gnn": 0.95,
+  "objective_base_mean": 4261.4473684210525,
+  "objective_gnn_mean": 4281.421052631579,
+  "gnn_better_or_equal_frac": 0.6842105263157895,
+  "time_base_median": 2.007477283477783,
+  "time_gnn_median": 2.0060536861419678,
+  "proposal_iou_vs_final": 0.10751910094537803,
+  "design_quality_base_mean": 89.21052631578948,
+  "design_quality_gnn_mean": 89.94736842105263,
+  "model": "ml/models/proposer_v1.pt"
+}
