@@ -1,92 +1,51 @@
 # AI House Planner
 
-**Draft, bylaw-compliant, Vastu-aware house plans from a plot size and a plain-English brief, with a 3D walkthrough and a cost estimate. Runs entirely on free, open-source tools.**
+**Describe your plot in one sentence. Get bylaw-compliant, Vastu-aware house plans you can walk through in 3D, with a cost estimate. Free and open source, runs on your own computer.**
 
-Type *"30x40 east facing, G+1, 3BHK with pooja room and parking, parents live with us, budget 45 lakh"* and get 3–5 ranked floor-plan options for an independent house (up to G+2). Each option comes with dimensioned 2D drawings, a 3D model you can walk through, a bill of quantities and a cost estimate. You can then change anything by chat ("make the master bedroom bigger") or by dragging walls.
+Type *"30x40 east facing, G+1, 3BHK with pooja room, study and car parking, budget 60 lakh"* and get the 3 best floor-plan options for an independent house (up to G+2). Every option is furnished, checked against the bylaws and an architect's design rules, and comes with 2D drawings, a 3D model, a bill of quantities and a cost estimate. Change anything by chat ("the kitchen is too small"), by clicking a room in 3D, or by dragging walls, and see exactly what changed.
 
-> **Positioning:** an *AI architect's assistant*, not a replacement for one. Plans are drafts for discussion. A licensed architect or engineer must review them, design the structure and sign anything submitted for approval. Bylaw values in the Bengaluru rule pack are illustrative and must be checked against the current official rules.
+> **An AI architect's assistant, not a replacement for one.** Plans are drafts for discussion. A licensed architect or engineer must review them, design the structure and sign anything submitted for approval. Bylaw values in the Bengaluru rule pack are illustrative and must be checked against the current official rules.
 
-![screens](docs/screens.png)
+![Landing page with a live 3D house](docs/hero.jpg)
 
----
+## What you can do
 
-## How it works
-
-```
-brief ─► Requirement agent (LLM + rule parser) ─► Bylaw engine (YAML rule packs)
-      ─► Layout generator: GNN proposals ─► CP-SAT constraint solver
-      ─► Validator & scorer (hard checks + Vastu/light/efficiency/privacy/stacking)
-      ─► Renderers (SVG · PDF · DXF · GLB 3D) + Cost estimator (BOQ)
-      ─► Edit agent (chat / drag) ─► re-plan anchored to the current layout
-```
-
-| Stage | What it does | Tech |
-|---|---|---|
-| Requirement agent | Brief → rooms, sizes, floors, budget, Vastu. Asks follow-up questions for anything missing. Also reads a plot sketch (image/PDF). | Local LLM via **Ollama** (Qwen 2.5) + a rule-based parser that always runs (works offline) |
-| Bylaw engine | Setbacks, ground coverage, FAR, floor limit, room minimums; corner plots | Rule packs in YAML (`backend/planner/bylaws/packs/`), each rule with a clause reference |
-| Room program | BHK + extras → room list. Picks normal / compact / stilt-parking layouts so small plots (20×30) still work | Python |
-| Layout generator | Rooms as rectangles on a 300 mm grid: no overlap, min sizes, shared walls ≥ 900 mm, every room reachable, stair aligned across floors, wet rooms stacked, light on exterior walls, Vastu as soft goals | **Google OR-Tools CP-SAT**, hinted by a **PyTorch graph neural network** |
-| Openings | Walls (230/115 mm), a door tree per floor, windows and ventilators, entrance, open parking front | Python geometry |
-| Furniture | Beds, wardrobes, sofa and TV, dining table and chairs, L-shaped kitchen counter with sink and hob, WC/basin/shower, mandir, desk, washing machine, car. Placed against walls, clear of door swings, skipped if a room is too small | Python geometry, drawn in 2D, PDF, DXF (own layer) and 3D |
-| Validator | Hard checks (setbacks, overlap, area/width minima, FAR, circulation, "no room only through a bedroom") and 0–100 scores | Python |
-| Outputs | Dimensioned SVG, A3 PDF with summary, DXF with layers (opens in AutoCAD), GLB 3D model | ezdxf, ReportLab, trimesh |
-| Cost | Quantity take-off → BOQ, materials (bricks, cement bags, sand, steel), 3 finish levels, budget fit with suggestions | Editable rate table |
-| Edit agent | Chat or drag edit → constraint diff → re-solve, pulling untouched rooms towards their current position | Rules + LLM fallback, CP-SAT |
-| Web app | Plot form, brief, questions, room table, compare view, editor with drag handles, 3D orbit/walkthrough, chat, versions, share links | Next.js 15, React 19, Tailwind, Three.js / React Three Fiber |
-| API | REST + WebSocket job progress, JWT auth, SQLite/Postgres | FastAPI, SQLAlchemy |
-
-All 30 features from the architecture doc are implemented, plus automatic furniture layout and a 3D "dollhouse" cutaway: input (form, brief, wizard, sketch upload), bylaws (setbacks, FAR/coverage, floors, room minimums, city packs), layout (room graph, solver, GNN proposals, multi-floor, doors/windows, rental unit), validation (circulation, light, Vastu, ranking), output (2D, DXF/PDF, 3D, compare), cost (quantities, cost, budget fit), edit agent (chat, drag), and platform (accounts, saved versions, share links).
-
-## Results
-
-From `eval/run_eval.py` on generated test briefs with a fixed seed. Full report: [`eval/REPORT.md`](eval/REPORT.md).
-
-| Metric | Result | Target |
-|---|---|---|
-| Briefs with at least one valid plan | 93% (the rest are honestly over capacity, e.g. 2BHK on a 20×30 G+1, and the app says so) | — |
-| Compliance rate (plans passing every hard check) | **100%** | above 95% |
-| Requirement coverage | **100%** | above 98% |
-| Brief parsing accuracy (field by field, rule parser, no LLM) | **99.7%** | above 90% |
-| Space efficiency (carpet ÷ built-up) | **0.86** | above 0.75 |
-| Vastu score when Vastu is wanted | **76** | above 75 |
-| Generation time for 3 plans, median / p90 | **15 s / 24 s** | under 30 s |
-| Chat edits applied correctly and still compliant | **95%** | above 85% |
-| Rooms moved by an edit, median (besides the edited ones) | 0 | as few as possible |
-| Estimated cost, median | ₹1,953 / sq ft | — |
-
-*60 briefs, 3 plans each, 2-core CPU. Test briefs are generated from templates, so parsing accuracy on real user writing will be lower; the local LLM path is there for that.*
-
-Layout model (`ml/eval.py`, held-out cases): see [`ml/models/metrics.json`](ml/models/metrics.json) and [`ml/models/eval.json`](ml/models/eval.json).
-
-| Layout model metric | Result |
+| | |
 |---|---|
-| Training data | 1,929 solver-generated layouts on Indian plot sizes (x2 with mirror augmentation) |
-| Box IoU on held-out layouts | 0.099 (mean-box baseline 0.059) |
-| Solver success, 2 s limit: solver only vs GNN hints | 92.5% vs 92.5% (40 cases) |
-| Mean objective, 2 s limit: solver only vs GNN hints | 3327.6 vs 3327.7 |
-| Solver success, 0.6 s limit: solver only vs GNN hints | 92.5% vs 90.0% |
+| ![Dollhouse view](docs/dollhouse.jpg) | ![Guided tour](docs/tour.jpg) |
+| **Dollhouse:** look into every furnished room from above. Click a room to see its size, windows and furniture. | **Guided tour:** the camera walks from the front door through each doorway, room by room, with a mini-map. |
+| ![Night view](docs/night.jpg) | ![Exterior view](docs/exterior.jpg) |
+| **Morning, noon, golden hour, night:** sun direction follows the plot's facing; at night the lamps come on. | **Exterior:** the whole house with roof, compound wall, driveway and street. |
+| ![Room card with edit actions](docs/room-card.jpg) | ![Before and after comparison](docs/compare.jpg) |
+| **Click a room to edit it:** bigger, smaller, move to a compass zone, swap, turn into another room, remove. | **See what changed:** every edit lists the changes and shows the old and new plans side by side. |
+| ![Three ranked options](docs/options.jpg) | ![Design checks and scores](docs/insights.jpg) |
+| **The best 3 options**, ranked by design quality, Vastu, light, efficiency, privacy and plumbing. | **Design checks:** every plan is audited for room proportions, furniture fit, windows, toilet and pooja placement. |
 
-**Honest finding:** on houses this size, CP-SAT finds optimal or near-optimal layouts within a couple of seconds on its own, so hints from a GNN trained on the solver's *own* output don't measurably help. The model can only learn what the solver already knows. The model, training and RPLAN converter are in place for the next step: pre-training on real, architect-drawn plans (RPLAN) and using the model to bias layouts towards human design habits, which is where a learned model can add something the solver doesn't have.
+Also: chat edits in plain English (typos are fine), drag-to-edit 2D plans, a step-by-step brief with follow-up questions, plot sketch upload, bylaw envelope (setbacks, FAR, coverage), cost estimate with three finish levels and budget suggestions, version history, share links, and exports to PDF, DXF (AutoCAD), SVG and GLB (3D).
 
-## Run it locally (free)
+## Run it
 
-Requirements: Python 3.11+, Node 20+. Optional: [Ollama](https://ollama.com) for the AI brief parser.
-
-### Quick start
+Requirements: **Python 3.11+** and **Node.js 20+**. Optional: [Ollama](https://ollama.com) for the local AI brief parser.
 
 | | First time | Every time |
 |---|---|---|
 | **Windows** | double-click `setup.bat` | double-click `start.bat` |
 | **macOS / Linux** | `./setup.sh` | `./start.sh` |
 
-`start` runs the API on port 8000 and the website on port 3000, then opens http://localhost:3000.
-Close the two windows (or press Ctrl+C on macOS/Linux) to stop. Try this brief on the home page:
+`start` runs the API on port 8000 and the website on port 3000, then opens http://localhost:3000. Close the two windows (or press Ctrl+C on macOS/Linux) to stop.
+
+**Try it:** paste this on the home page, click **Design my home**, then **Check bylaws & plan the rooms**, then **Design my best 3 plans**.
 
 ```
 30x40 east facing, G+1, 3BHK with pooja room, study and car parking, budget 60 lakh
 ```
 
-### Step by step
+Other tested briefs: `20x30 north facing, G+1, 2BHK, no car parking, follow Vastu` and `20x40 north facing, G+1, 2BHK with car parking and pooja room`.
+
+**Things to say in the chat:** `the kitchen is too small` · `there are three bedrooms, make it two` · `remove the dining and make it a bedroom instead` · `keep the pooja away from the toilet` · `living room 15 by 12 feet` · `move the stairs outside the house`
+
+<details>
+<summary>Step by step, without the scripts</summary>
 
 ```bash
 # 1. backend
@@ -106,34 +65,127 @@ ollama pull qwen2.5:7b-instruct
 ollama pull qwen2.5vl:7b        # for reading plot sketches from photos
 ```
 
-Without Ollama, the built-in rule parser handles briefs and edits, and the UI tells you which one was used. Without PyTorch, the solver runs without model hints.
+Without Ollama, the built-in rule parser handles briefs and edits (reading a brief then takes about 10 seconds while it waits for the model), and the UI tells you which one was used. Without PyTorch, the solver runs without model hints.
 
-**Docker:** `docker compose up --build` (add `--profile llm` to also start Ollama). *The Dockerfiles follow the standard FastAPI and Next.js-standalone patterns, but couldn't be tested in the build environment. If something fails, run it the local way above.*
+**Docker:** `docker compose up --build` (add `--profile llm` to also start Ollama). *The Dockerfiles follow the standard FastAPI and Next.js-standalone patterns but haven't been tested; if something fails, use the scripts above.*
 
-### Tests
+</details>
+
+## How it works
+
+```
+brief ─► Requirement agent (rule parser + optional local LLM) ─► Bylaw engine (YAML rule packs)
+      ─► Layout generator: GNN proposals ─► CP-SAT constraint solver (hard + soft design rules)
+      ─► Doors, windows, furniture ─► Checks (bylaws, circulation) + design-quality audit + scores
+      ─► Best 3 plans ─► 2D · PDF · DXF · 3D (browser) · cost estimate
+      ─► Edit agent (chat / click / drag) ─► re-plan anchored to the current layout ─► what changed
+```
+
+| Stage | What it does | Tech |
+|---|---|---|
+| Requirement agent | Brief → rooms, sizes, floors, budget, Vastu. Asks follow-up questions for anything missing. Also reads a plot sketch (image/PDF). | Rule-based parser that always runs, plus a local LLM via **Ollama** (Qwen 2.5) when available |
+| Bylaw engine | Setbacks, ground coverage, FAR, floor limit, room minimums, corner plots | Rule packs in YAML (`backend/planner/bylaws/packs/`), each rule with a clause reference |
+| Room program | BHK + extras → room list. Picks normal, compact or stilt-parking layouts so small plots (20×30) still work | Python |
+| Layout generator | Rooms as rectangles on a 300 mm grid: no overlap, minimum sizes, every room reachable, stair aligned across floors, wet rooms stacked, light on exterior walls. Design rules: well-proportioned rooms, pooja never against a toilet wall, toilets open off the dining room or a lobby, master bedroom the biggest. Vastu as soft or strict goals | **Google OR-Tools CP-SAT**, hinted by a **PyTorch graph neural network** |
+| Openings and furniture | Walls (230/115 mm), doors, windows, ventilators, entrance. Beds, wardrobes, sofa and TV, dining table and chairs, L-shaped kitchen, bathroom fittings, mandir, desk, washing machine, car, all clear of door swings | Python geometry |
+| Checks and audit | Hard checks (setbacks, FAR, overlap, minimum sizes, circulation, "no room only through a bedroom") and a design-quality audit (proportions, practical widths, furniture fit, windows, attached baths, toilet and pooja placement) | `planner/validate/` |
+| Ranking | Several layouts are tried and the best 3 are kept: plans with design defects never outrank clean ones | Python |
+| 3D | Built in the browser from the plan: textured floors, glass windows, open doors, stairs, furniture, plot and street; dollhouse, exterior, guided tour and walk modes; sun by time of day; build-up animation | Three.js, React Three Fiber, postprocessing (AO, bloom) |
+| Exports | Dimensioned SVG, A3 PDF with summary, DXF with layers (opens in AutoCAD), GLB 3D model | ezdxf, ReportLab, trimesh |
+| Cost | Quantity take-off → bill of quantities, materials (bricks, cement, sand, steel), 3 finish levels, budget fit with suggestions | Editable rate table |
+| Edit agent | Chat, click or drag → constraint change → re-solve, keeping untouched rooms where they are; retries with more freedom if the result has design defects; explains changes that can't fit | Rules + LLM fallback, CP-SAT |
+| Web app and API | Brief and plot pages, options, plan viewer with a slide-in panel for chat, insights, cost and versions; REST + WebSocket job progress, JWT auth, SQLite/Postgres | Next.js 15, React 19, Tailwind; FastAPI, SQLAlchemy |
+
+## Results
+
+### Design quality
+
+A legal plan isn't automatically a good plan, so every plan is audited against common Indian residential design practice (`backend/planner/validate/quality.py`). Benchmark: `python eval/quality_eval.py`, 12 typical briefs (20×30 to 40×60, 2–4 BHK, G to G+2, with study, rental unit and strict Vastu), 3 plans each. Full write-up: [`eval/QUALITY.md`](eval/QUALITY.md).
+
+| | Before the design rules | Now |
+|---|---|---|
+| Plans with no major design defect | 36% | **100%** |
+| Mean design quality (0–100) | 66 | **95** |
+| Long, narrow rooms | 38 | 0 |
+| Pooja sharing a wall with a toilet | 16 | 0 |
+| Rooms where the key furniture doesn't fit | 12 | 0 |
+| Toilets opening into the living room | 27 | 9 |
+
+### Chat edits
+
+`python eval/chat_eval.py`: 47 typical requests, including typos and plain-language complaints, understood by the rule parser alone (no LLM): **47 / 47**. On 20 new phrasings written after the parser was built, it understood 18 on the first try.
+
+### Layout model
+
+The GNN proposes where rooms go; the solver and the checks decide what's valid. It was trained on 2,384 solver layouts that pass the design audit (`ml/data/synthetic_v2.jsonl`).
+
+| | No model | Old model | Current model |
+|---|---|---|---|
+| Design quality of the first layout (40 unseen cases, 2 s limit) | 89.2 | 89.9 | **91.1** |
+| Solver result as good or better than without hints | | 68% | **74%** |
+| Predicted rooms overlapping each other | | 0.153 | **0.028** |
+
+With the model on, the full quality benchmark runs about 10% faster with the same results. The gain is real but small: correctness comes from the solver and the checks, not from the model.
+
+<details>
+<summary>Earlier system evaluation (eval/run_eval.py, before the design-quality work)</summary>
+
+60 generated briefs, 3 plans each. Full report: [`eval/REPORT.md`](eval/REPORT.md). Generation now tries more layouts per brief, so it takes a little longer than shown here.
+
+| Metric | Result |
+|---|---|
+| Briefs with at least one valid plan | 93% (the rest are over capacity, e.g. 2BHK on a 20×30 G+1, and the app says so) |
+| Compliance rate (plans passing every hard check) | 100% |
+| Requirement coverage | 100% |
+| Brief parsing accuracy (rule parser, no LLM) | 99.7% |
+| Space efficiency (carpet ÷ built-up) | 0.86 |
+| Generation time for 3 plans, median / p90 | 15 s / 24 s |
+| Estimated cost, median | ₹1,953 / sq ft |
+
+</details>
+
+## Development
 
 ```bash
 cd backend && LLM_DISABLED=1 python -m pytest -q     # 24 tests: planner, agents, API end to end
-cd frontend && npm run build                         # type-checks the app
+cd frontend && npm run build                         # production build + type check
+python eval/quality_eval.py --plans 3                # layout design-quality benchmark
+python eval/chat_eval.py                             # chat understanding benchmark
+python eval/run_eval.py --cases 60 --plans 3         # full system evaluation
 ```
 
-CI runs both on every push (`.github/workflows/ci.yml`).
+CI runs the backend tests and the frontend build on every push (`.github/workflows/ci.yml`).
 
-### Train the layout model
+**Retrain the layout model:**
 
 ```bash
 python -m ml.data.synth --n 3000 --workers 4 --clean --out ml/data/synthetic_v2.jsonl  # design-clean solver layouts
-python -m ml.train --data ml/data/synthetic_v2.jsonl --epochs 150   # -> ml/models/proposer.pt, metrics.json (MLflow optional)
-python -m ml.eval --cases 60                     # GNN hints vs solver-only baseline
-# optional pre-training on RPLAN (request access from its authors):
-python -m ml.data.rplan --src path/to/rplan --out ml/data/rplan.jsonl
-python -m ml.train --rplan ml/data/rplan.jsonl
+python -m ml.train --data ml/data/synthetic_v2.jsonl --epochs 150                      # -> ml/models/proposer.pt
+python -m ml.eval --cases 40 --model ml/models/proposer.pt                             # hints vs solver-only
 ```
 
-### Evaluate the whole system
+## Project structure
 
-```bash
-python eval/run_eval.py --cases 60 --plans 3    # -> eval/results.json, eval/REPORT.md
+```
+backend/
+  app/            FastAPI app: routes, auth (JWT), DB models, background jobs
+  planner/
+    agent/        brief parser, edit agent (chat), sketch reader, Ollama client
+    bylaws/       rule engine + city packs (YAML)
+    layout/       room program, CP-SAT solver, openings, furniture, voids, GNN proposer
+    validate/     hard checks, scores, design-quality audit
+    render/       SVG / PDF / DXF / GLB exporters
+    cost/         quantity take-off, rates.yaml, budget fit
+    pipeline.py   end-to-end generate / replan
+  tests/
+frontend/
+  app/            pages: home, project, plan, share, rates, login
+  components/     HouseViewer (3D), three/ (models, lighting, camera rigs), PlanSvg (2D), chat, cards
+  lib/            API client, 3D geometry and tour paths, procedural textures, plan diff
+ml/               synthetic data, GNN, training, evaluation
+eval/             quality and chat benchmarks, system evaluation
+setup.bat/.sh     one-time setup
+start.bat/.sh     start the app
 ```
 
 ## Deploying for free
@@ -147,28 +199,9 @@ python eval/run_eval.py --cases 60 --plans 3    # -> eval/results.json, eval/REP
 
 Set `SECRET_KEY`, `CORS_ORIGINS` (your frontend URL) and `PUBLIC_URL` on the API. Free tiers sleep when idle, so the first request can be slow.
 
-## Project structure
-
-```
-backend/
-  app/            FastAPI app: routes, auth (JWT), DB models, background jobs
-  planner/
-    agent/        requirement agent, edit agent, sketch reader, Ollama client
-    bylaws/       rule engine + city packs (YAML)
-    layout/       room program, CP-SAT solver, openings, voids, GNN proposer, features
-    validate/     hard checks and scores
-    render/       drawing primitives -> SVG / PDF / DXF / GLB
-    cost/         quantity take-off, rates.yaml, budget fit
-    pipeline.py   end-to-end generate / replan
-  tests/
-frontend/         Next.js app (pages under app/, components/, lib/)
-ml/               synthetic data, RPLAN converter, GNN, training, evaluation
-eval/             system evaluation and report
-```
-
 ## API overview
 
-`POST /auth/register|login|guest` · `POST /projects` · `POST /projects/{id}/brief` · `POST /projects/{id}/sketch` · `PUT /projects/{id}/requirements` · `GET /projects/{id}/envelope` · `POST /projects/{id}/generate` → job · `GET /jobs/{id}` · `WS /jobs/{id}/stream` · `GET /projects/{id}/plans` · `GET /plans/{id}` · `GET /plans/{id}/versions` · `POST /plans/{id}/edit` · `GET /plans/{id}/cost?finish=` · `POST /plans/{id}/budget-option` · `GET /plans/{id}/export?format=svg|pdf|dxf|glb|json` · `POST|DELETE /plans/{id}/share` · `GET /share/{token}` · `GET|PUT /rates`. Interactive docs at `/docs`.
+`POST /auth/register|login|guest` · `POST /projects` · `POST /projects/{id}/brief` · `POST /projects/{id}/sketch` · `PUT /projects/{id}/requirements` · `GET /projects/{id}/envelope` · `POST /projects/{id}/generate` → job · `GET /jobs/{id}` · `WS /jobs/{id}/stream` · `GET /projects/{id}/plans` · `GET /plans/{id}` · `GET /plans/{id}/versions` · `POST /plans/{id}/edit` (chat `instruction` or direct `ops`) · `GET /plans/{id}/cost?finish=` · `POST /plans/{id}/budget-option` · `GET /plans/{id}/export?format=svg|pdf|dxf|glb|json` · `POST|DELETE /plans/{id}/share` · `GET /share/{token}` · `GET|PUT /rates`. Interactive docs at `/docs`.
 
 ## Limitations
 
@@ -176,16 +209,15 @@ eval/             system evaluation and report
 - The Bengaluru rule pack is illustrative and hand-encoded; verify every value against the current bylaws.
 - Cost rates are ballpark defaults; edit them on the Rates page with local quotes.
 - Rectangular plots and rectangular rooms on a 300 mm grid; independent houses up to G+2.
-- The layout model is small and trained on solver-generated data. It speeds up and guides the solver, but every plan's validity comes from the solver and the validator, not the model.
+- Small plots have real limits: some programmes (for example 2BHK plus a study on 20×30) don't fit, and the app says so and suggests what to drop.
 
 ## Future work
 
-- Multi-unit apartments: each unit as a sub-problem around a shared stair/lift core
-- Irregular and sloping plots
+- Material and colour picker with live cost, and a downloadable walkthrough video
+- Irregular, corner-cut and sloping plots
 - More city rule packs (Mysuru, Chennai, Hyderabad)
 - Structural pre-check: column grid and span limits
-- Furniture and electrical layout
-- Research paper: hybrid generative + constraint-solving layout for Indian residential plots
+- Multi-unit apartments around a shared stair and lift core
 
 ## License
 
